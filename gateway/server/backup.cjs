@@ -1,0 +1,4 @@
+// Consistent live SQLite backup using VACUUM INTO, including committed WAL changes.
+const {DatabaseSync}=require('node:sqlite');const fs=require('node:fs'),path=require('node:path');
+const [source,destination]=process.argv.slice(2);if(!source||!destination||!fs.existsSync(source)||fs.existsSync(destination))throw Error('Pass an existing source database and a new destination file');
+fs.mkdirSync(path.dirname(destination),{recursive:true});const db=new DatabaseSync(source);try{db.exec('PRAGMA busy_timeout=10000');db.prepare('VACUUM INTO ?').run(destination);const check=new DatabaseSync(destination,{readOnly:true});try{const result=check.prepare('PRAGMA integrity_check').get();if(result.integrity_check!=='ok')throw Error(JSON.stringify(result));}finally{check.close()}console.log('Verified backup:',destination)}finally{db.close()}

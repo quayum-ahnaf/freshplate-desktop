@@ -1,0 +1,78 @@
+FreshPlate 2.0 packaging test results
+JavaScript syntax:
+All scripts passed syntax check.
+
+Original core:
+PASS catalogue >=60 dishes
+PASS all recipe ingredient references valid
+PASS fuzzy search
+PASS Bangla search
+PASS serving and wastage formula
+PASS merge before pack rounding
+PASS zero budget blocks checkout
+PASS checkout clears cart and creates pending receipt
+PASS pending order reserves stock
+PASS insufficient cash rejected
+PASS payment deducts stock exactly once
+PASS duplicate payment rejected
+PASS packing blocked until checklist complete
+PASS picker reaches ready
+PASS picker completes order
+PASS expiry releases stock
+PASS out of stock rejected
+PASS QR matrix generated
+PASS storage round trip
+
+Version 2 core:
+PASS original recipes and additional household essentials
+PASS expired lots excluded from availability
+PASS receiving stock adds dated batch
+PASS promotion changes standard price
+PASS discount reflected in cart pack pricing
+PASS order reserves stock and snapshots discount
+PASS remove unreserved stock permitted
+PASS cannot remove reserved sellable stock
+PASS payment consumes soonest valid lot before later stock, skips expired
+PASS ledger captures FEFO sale
+PASS expired promotion ends but receipt remains immutable
+PASS menu search respects budget, stock and diet
+PASS zero budget yields no suggestions
+PASS weekly 3-meal schedule has 21 entries
+PASS monthly 90 meals and household extras consolidated
+PASS weekly shopping split excludes already planned extras
+PASS 29 day Sehri/Iftar planner
+PASS guest servings and course count
+PASS route visits all unique aisles between entrance and packing
+PASS shortest route known grid distance
+PASS route skips fully collected aisles
+PASS graph cannot cross shelving
+22 v2 tests passed
+
+Browser UI (inline assets, no real file/HTTP navigation):
+PASS unauthenticated admin route requires login
+PASS customer signed into own page despite admin target
+PASS customer navigation excludes admin
+PASS customer cannot navigate to admin
+PASS typed picker hash rejected for customer
+PASS budget generator renders valid choices
+PASS menu transfers to cart
+PASS weekly planner generates schedule and grocery list
+PASS monthly planner generates schedule and grocery list
+PASS monthly essentials editable
+PASS monthly plan saved
+PASS ramadan planner generates schedule and grocery list
+PASS guest planner generates schedule and grocery list
+PASS admin navigation excludes customer
+PASS admin publishes expiry discount
+PASS stock receipt recorded
+PASS admin cannot access customer catalogue
+PASS customer sees published discount
+PASS discounted direct product added
+PASS discounted order confirmed
+PASS cashier sees only own navigation
+PASS cashier confirms payment
+PASS picker route map renders
+PASS customer tracker reaches ready
+PASS admin sales dashboard renders
+PASS sample order generation works after inventory changes
+PASS no JavaScript page errors: []

@@ -1,0 +1,17 @@
+name: freshplate_desktop
+description: Native Windows shop client for FreshPlate.
+publish_to: 'none'
+version: 4.0.0+1
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  pdf: ^3.11.3
+  printing: ^5.14.2
+  qr_flutter: ^4.1.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true

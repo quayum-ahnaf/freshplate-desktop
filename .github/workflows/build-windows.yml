@@ -1,0 +1,55 @@
+name: Build FreshPlate Windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: false
+      - name: Check toolchain
+        shell: pwsh
+        run: |
+          flutter config --enable-windows-desktop
+          flutter doctor -v
+          node -v
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc) -and !(Test-Path "$env:ProgramFiles\Inno Setup 6\ISCC.exe") -and !(Get-Command ISCC.exe -ErrorAction SilentlyContinue)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
+          }
+      - name: Test and build Windows installer
+        shell: powershell
+        run: .\scripts\build-windows.ps1
+      - name: Check release files
+        shell: pwsh
+        run: |
+          foreach ($file in @('dist/FreshPlate-Setup.exe','dist/FreshPlate-portable.zip')) {
+            if (!(Test-Path $file)) { throw "Missing release file: $file" }
+          }
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: FreshPlate-Windows-Installer
+          path: dist/FreshPlate-Setup.exe
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload portable edition
+        uses: actions/upload-artifact@v4
+        with:
+          name: FreshPlate-Windows-Portable
+          path: dist/FreshPlate-portable.zip
+          if-no-files-found: error
+          retention-days: 7
