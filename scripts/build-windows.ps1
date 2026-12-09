@@ -10,10 +10,13 @@ if ($env:OS -ne 'Windows_NT') { throw 'Windows build requires Windows.' }
 $flutter = (Get-Command flutter -ErrorAction Stop).Source
 $node = (Get-Command node.exe -ErrorAction Stop).Source
 $npm = (Get-Command npm.cmd -ErrorAction Stop).Source
-$nodeVersion = & $node --version
+Write-Host 'FRESHPLATE BUILD FIX V3' -ForegroundColor Green
+$nodeVersion = (& $node --version).Trim()
 $nodeMajor = [int](($nodeVersion.TrimStart('v') -split '\.')[0])
+Write-Host "Detected Node.js: $nodeVersion"
 if ($nodeMajor -lt 22) { throw 'Node.js 22 LTS or newer is required for SQLite.' }
 Run-Checked $node @('-e', "require('node:sqlite')")
+Write-Host 'Node.js and SQLite checks passed.' -ForegroundColor Green
 if (!(Test-Path 'windows\CMakeLists.txt')) {
     $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('freshplate-build-' + [guid]::NewGuid())
     try {
